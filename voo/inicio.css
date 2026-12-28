@@ -103,7 +103,7 @@ details { border-bottom:1px solid var(--line) }
 summary { display:flex; align-items:center; justify-content:space-between; padding:17px 0; list-style:none; font-size:clamp(19px,1.45vw,24px); font-weight:650; letter-spacing:-.03em; cursor:pointer }
 summary::-webkit-details-marker { display:none }
 summary:after { content:"+"; font-size:25px; line-height:1; font-weight:400 }
-details[open] summary:after { content:"−"; color:#d34c0e }
+details[open] > summary:after { content:"−"; color:#d34c0e }
 details p { margin:-4px 30px 20px 0; font-size:clamp(16px,1.08vw,19px) }
 figure { min-width:0 }
 #preview { width:100%; position:relative; display:block; background:#cedfe6; border-radius:14px; box-shadow:0 20px 60px #14223816; overflow:hidden; cursor:zoom-in }
@@ -167,6 +167,7 @@ figcaption button:hover { text-decoration:underline }
 .observation p { color:#b9cbd8; font-size:14px; margin-top:2px }
 .observation strong { display:block; font-size:clamp(23px,1.9vw,32px); font-variant-numeric:tabular-nums; margin-top:3px; font-weight:650; letter-spacing:-.035em; line-height:1.15 }
 .history { width:47%; height:auto; max-width:302px }
+.history #area { stroke:none }
 .clock,.scrub div { display:flex; align-items:center; justify-content:space-between }
 .clock { gap:18px; font-variant-numeric:tabular-nums }
 .clock .circle { height:42px; width:42px }
