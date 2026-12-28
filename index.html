@@ -1,225 +1,171 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="">
-    <meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
-    <meta name="generator" content="Hugo 0.98.0">
-    <title>Oficina - IoT</title>
-    <link rel="icon" type="image/jpg" href="teste.png"/>
-    <link rel="canonical" href="https://getbootstrap.com/docs/5.2/examples/pricing/">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link href="bootstrap.min.css" rel="stylesheet">
-    <style>
-      .bd-placeholder-img {
-        font-size: 1.125rem;
-        text-anchor: middle;
-        -webkit-user-select: none;
-        -moz-user-select: none;
-        user-select: none;
-      }
-
-      @media (min-width: 768px) {
-        .bd-placeholder-img-lg {
-          font-size: 3.5rem;
-        }
-      }
-
-      .b-example-divider {
-        height: 3rem;
-        background-color: rgba(0, 0, 0, .1);
-        border: solid rgba(0, 0, 0, .15);
-        border-width: 1px 0;
-        box-shadow: inset 0 .5em 1.5em rgba(0, 0, 0, .1), inset 0 .125em .5em rgba(0, 0, 0, .15);
-      }
-
-      .b-example-vr {
-        flex-shrink: 0;
-        width: 1.5rem;
-        height: 100vh;
-      }
-
-      .bi {
-        vertical-align: -.125em;
-        fill: currentColor;
-      }
-
-      .nav-scroller {
-        position: relative;
-        z-index: 2;
-        height: 2.75rem;
-        overflow-y: hidden;
-      }
-
-      .nav-scroller .nav {
-        display: flex;
-        flex-wrap: nowrap;
-        padding-bottom: 1rem;
-        margin-top: -1px;
-        overflow-x: auto;
-        text-align: center;
-        white-space: nowrap;
-        -webkit-overflow-scrolling: touch;
-      }
-    </style>
-    <!-- Custom styles for this template -->
-    <link href="pricing.css" rel="stylesheet">
-  </head>
-  <body>    
-    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
-      <symbol id="check" viewBox="0 0 16 16">
-        <title>Check</title>
-        <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/>
-      </symbol>
-    </svg>
-    <!-- FUTURAMENTE, REMOVER ESSE MARGIN BOTTOM! -->
-    <div class="novidade" style="margin-bottom: -6%;">
-      <!-- <div class="container py-3">-->
-      <header class="desktop">
-        <div class="d-flex flex-column flex-md-row align-items-center pb-3">
-          <a href="/" class="col-4 d-flex align-items-center text-dark text-decoration-none">
-            <img src="teste.png" width="30%" height="auto">
-            <span class="fs-4" hidden>Oficina da Internet das Coisas</span>
-          </a>
-          <nav class="col-8 d-inline-flex mt-2 mt-md-0 fw-bolder">
-            <a class="me-3 py-2 text-white text-decoration-none" href="http://oficinaiot.com.br">Home</a>&nbsp;&nbsp;&nbsp;
-            <a class="me-3 py-2 text-white text-decoration-none" href="portfolios.html">Portfólios</a>&nbsp;&nbsp;&nbsp;
-            <a class="me-3 py-2 text-white text-decoration-none" href="https://www.instagram.com/oficinaiot/">Projetos</a>&nbsp;&nbsp;&nbsp;
-            <a class="me-3 py-2 text-white text-decoration-none" hidden href="#">Suporte</a>&nbsp;&nbsp;&nbsp;
-            <a class="py-2 text-white text-decoration-none" href="#footer">Contato</a>       
-          </nav>     
-        </div>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>oficinaiot — Simulador de drones</title>
+  <meta name="description" content="Em breve, pilote drones em maquetes 3D e acompanhe dados de sensores. Conheça o simulador educacional da oficinaiot e explore três cenários de voo.">
+  <meta name="theme-color" content="#0a131f">
+  <link rel="canonical" href="https://oficinaiot.com.br/">
+  <meta property="og:title" content="oficinaiot — Simulador de drones">
+  <meta property="og:description" content="Cidades, fazendas e encostas em 3D. Conheça o projeto e veja imagens do simulador que estará online em breve.">
+  <meta property="og:image" content="https://oficinaiot.com.br/voo/voo.webp">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://oficinaiot.com.br/">
+  <link rel="icon" href="voo/marca.svg" type="image/svg+xml">
+  <link rel="preload" href="voo/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="voo/inicio.css">
+  <script src="voo/inicio.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="definitions" aria-hidden="true">
+    <symbol id="drone" viewBox="0 0 44 44">
+      <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+        <circle cx="10.5" cy="10.5" r="8.1"/><circle cx="33.5" cy="10.5" r="8.1"/>
+        <circle cx="10.5" cy="33.5" r="8.1"/><circle cx="33.5" cy="33.5" r="8.1"/>
+        <path d="m10.5 10.5 23 23m0-23-23 23" stroke-width="3.4"/>
+      </g><circle cx="22" cy="22" r="5.3" fill="var(--orange)" stroke="none"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3.5 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="photos" viewBox="0 0 24 24"><rect x="5.5" y="3" width="16" height="15" rx="2.5"/><path d="M2 7v11.5A2.5 2.5 0 0 0 4.5 21h13M6 15l4-4 3 3 4.5-5 4 4"/><circle cx="11" cy="7.5" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+    <symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.9" r="1.1" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+  <a href="#projeto" class="skip">Ir para o projeto</a>
+  <main>
+    <section id="inicio" class="hero" aria-label="Destaques" aria-roledescription="carrossel">
+      <div class="sky" aria-hidden="true">
+        <img id="fundo" src="voo/voo.webp" alt="" width="1920" height="819" fetchpriority="high">
+      </div>
+      <header class="top wrap">
+        <a class="brand" href="#inicio" aria-label="oficinaiot, início">
+          <svg aria-hidden="true"><use href="#drone"/></svg><span>oficina<b>iot</b></span>
+        </a>
+        <nav id="menu" aria-label="Principal">
+          <a href="#inicio" class="active">Início</a>
+          <a href="#projeto">O projeto</a>
+          <a href="#cenarios">Cenários</a>
+          <button data-shot="0">Galeria</button>
+          <a href="#contato" class="menu-contact">Contato</a>
+        </nav>
+        <a class="pill contact" href="#contato">Contato <svg aria-hidden="true"><use href="#out"/></svg></a>
+        <button class="mobile circle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span></button>
       </header>
-      <header class="mobile">
-        <div class="d-flex flex-column flex-md-row align-items-center pb-3">
-          <nav class="topnav" id="myTopnav">
-            <img src="teste.png" width="30%" height="auto" style="margin-bottom: -5%;margin-top: -5%;">
-            <a href="http://oficinaiot.com.br">Home</a>
-            <a href="portfolios.html">Portfólios</a>
-            <a href="https://www.instagram.com/oficinaiot/">Projetos</a>
-            <a href="http://3.89.220.70:82/" hidden>Suporte</a>            
-            <a class="py-2 text-white text-decoration-none" href="#footer">Contato</a>
-            <a href="javascript:void(0);" class="icon" onclick="myFunction()">
-              <i class="fa fa-bars"></i>
-            </a>        
-          </nav>      
-        </div>
-      </header>
-      <div class="px-4 py-5 my-5 text-center text-white">
-        <div class="col-lg-6 mx-auto card" style="background: rgba(0, 0, 0, 0.5);">
-          <div class="card-body">
-            <h1 class="display-5 fw-bold">Novidade</h1>
-            <p class="lead mb-4">Oferecemos serviços de impressão de utensílios domésticos sob medida para atender às suas necessidades e estilo. De suportes inovadores a organizadores práticos, criamos peças únicas com qualidade e precisão. Entre em contato e descubra como a tecnologia 3D pode facilitar o seu dia a dia e deixar sua casa ainda mais especial!</p>
-            <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
-              <a href="https://api.whatsapp.com/send?phone=5511941150619&text=Olá, gostaria de saber mais sobre o serviço de modelagem e impressão 3D"style="text-decoration:none;color: white;"><button type="button" class="w-100 btn btn-lg btn-secondary">Saiba Mais</button></a>
-            </div>
+      <div class="hero-body wrap">
+        <div class="intro">
+          <span class="badge">Online em breve</span>
+          <div aria-live="polite" aria-atomic="true">
+            <h1>Simulador<br>de drones<span>.</span></h1>
+            <p id="resumo">Explore cidades, fazendas e encostas em 3D. Planeje voos e acompanhe dados de sensores em tempo real.</p>
+          </div>
+          <div class="actions">
+            <a href="#projeto" class="pill primary">Conhecer o projeto <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <button class="pill secondary" data-shot="0"><svg aria-hidden="true"><use href="#photos"/></svg> Ver galeria</button>
           </div>
         </div>
       </div>
-      <!-- FUTURAMENTE, REMOVER ESSES BRS -->      
-      <br>
-      <br>
-      <br>
+      <div class="hero-bottom wrap">
+        <a class="scroll" href="#projeto"><svg viewBox="0 0 24 32" aria-hidden="true"><rect x="3" y="1.5" width="18" height="29" rx="9"/><path d="M12 8v5"/></svg>Role para explorar</a>
+        <div class="pager">
+          <div class="count" aria-hidden="true"><strong id="atual">01</strong><span class="track"></span>04</div>
+          <button class="circle" data-change="-1" aria-label="Destaque anterior"><svg class="back" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button class="circle" data-change="1" aria-label="Próximo destaque"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section project" id="projeto" aria-labelledby="sobre">
+      <div>
+        <p class="eyebrow">O projeto</p>
+        <h2 id="sobre">Uma sala de aula<br> vista do alto<span>.</span></h2>
+        <p class="lead">O simulador da oficinaiot reúne pilotagem, modelagem 3D e internet das coisas. Em uma oficina, a turma pode criar uma maquete do próprio bairro e investigar o que muda quando chove.</p>
+        <div class="features">
+          <details open name="recursos" data-image="0">
+            <summary>Voos e sensores</summary>
+            <p>Pilote sozinho ou em grupo. No Parque Aurora, acompanhe o nível da água no canal e veja quais ruas ficam alagadas na simulação.</p>
+          </details>
+          <details name="recursos" data-image="1">
+            <summary>Missões com Antony</summary>
+            <p>Escreva um comando em português para o drone virtual. Experimente pedir “Antony, inspecione os silos e filme de 5 a 15” para gravar um trecho do voo.</p>
+          </details>
+          <details name="recursos" data-image="2">
+            <summary>Estúdio de mundos</summary>
+            <p>Monte ruas, casas e áreas verdes no Estúdio ou importe uma maquete em STL para sobrevoar o cenário que você desenhou.</p>
+          </details>
+        </div>
+      </div>
+      <figure>
+        <button id="preview" data-shot="0" aria-label="Ampliar a tela do simulador">
+          <img src="voo/canal.webp" width="1440" height="910" loading="lazy" alt="Sobrevoo do Parque Aurora no experimento de nível de água">
+          <span class="circle"><svg aria-hidden="true"><use href="#expand"/></svg></span>
+        </button>
+        <figcaption>Captura do simulador <button data-shot="0">Ver galeria <svg aria-hidden="true"><use href="#arrow"/></svg></button></figcaption>
+      </figure>
+    </section>
+    <section id="cenarios" class="section wrap" aria-labelledby="lugares">
+      <p class="eyebrow">Cenários de voo</p>
+      <h2 id="lugares">Por onde vamos voar<span>?</span></h2>
+      <p class="lead">As fotos são referências de paisagem. Selecione um cenário para ver sua maquete no simulador.</p>
+      <div class="places">
+        <button data-shot="3">
+          <img src="voo/cidade.webp" alt="" width="1300" height="1950" loading="lazy">
+          <span class="place-text"><small>Cidade</small><strong>Parque Aurora</strong>Observe o canal da praça e compare as leituras dos sensores pelo bairro.</span>
+          <span class="circle"><svg aria-hidden="true"><use href="#out"/></svg></span>
+        </button>
+        <button data-shot="4">
+          <img src="voo/fazenda.webp" alt="" width="1170" height="780" loading="lazy">
+          <span class="place-text"><small>Campo</small><strong>Fazenda Ipê</strong>Sobrevoe os silos e compare a umidade do solo na lavoura e no pasto.</span>
+          <span class="circle"><svg aria-hidden="true"><use href="#out"/></svg></span>
+        </button>
+        <button data-shot="5">
+          <img src="voo/encosta.webp" alt="" width="940" height="1410" loading="lazy">
+          <span class="place-text"><small>Relevo</small><strong>Vila Encosta</strong>Explore os cinco patamares da vila e investigue os efeitos da chuva no solo.</span>
+          <span class="circle"><svg aria-hidden="true"><use href="#out"/></svg></span>
+        </button>
+      </div>
+    </section>
+  </main>
+  <footer id="contato">
+    <div class="wrap">
+      <div class="launch">
+        <div><p class="eyebrow">Contato</p><h2>O simulador estará<br>online em breve<span>.</span></h2></div>
+        <a href="https://www.instagram.com/oficinaiot/" target="_blank" rel="noopener noreferrer" class="pill secondary"><svg aria-hidden="true"><use href="#ig"/></svg> @oficinaiot <svg aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+      <div class="bottom">
+        <a href="#inicio" class="brand" aria-label="oficinaiot, início"><svg aria-hidden="true"><use href="#drone"/></svg><span>oficina<b>iot</b></span></a>
+        <button id="creditos">Créditos das imagens</button>
+        <a href="#inicio">Voltar ao topo <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
     </div>
-    <div class="fundoprodutoseservicos">
-      <div class="pricing-header p-3 pb-md-4 mx-auto text-center text-white">
-        <!-- FUTURAMENTE, REMOVER ESSES BRS -->      
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <h1 class="display-4 fw-normal">Serviços</h1>
-      </div>
-      <main>
-        <div class="row row-cols-1 row-cols-md-3 mb-3 text-center">
-          <div class="col">
-            <div class="card mb-4 rounded-3 shadow-sm">
-              <div class="card-header py-3">
-                <h4 class="my-0 fw-normal">Consultoria em IoT</h4>
-              </div>
-              <div class="card-body">
-                <h1 class="card-title pricing-card-title">R$150<small class="text-muted fw-light">/hora</small></h1>
-                <ul class="list-unstyled mt-3 mb-4">
-                  <li>Curso em IoT</li>
-                  <li>Consultoria com especialista</li>         
-                </ul>
-                <a href="https://api.whatsapp.com/send?phone=5511941150619&text=Olá, gostaria saber sobre o serviço de consultoria em IoT."style="text-decoration:none;color: white;"><button type="button" class="w-100 btn btn-lg btn-secondary">Saiba Mais</button></a>
-              </div>
-            </div>
-          </div>
-          <div class="col">
-            <div class="card mb-4 rounded-3 shadow-sm">
-              <div class="card-header py-3">
-                <h4 class="my-0 fw-normal">Projeto de Automação Residencial</h4>
-              </div>
-              <div class="card-body">
-                <h1 class="card-title pricing-card-title">R$--<small class="text-muted fw-light">(será negociado)</small></h1>
-                <ul class="list-unstyled mt-3 mb-4">
-                  <li>Desenvolvimento sob demanda (será negociado)</li>
-                  <li>Montagem de dispositivos prontos (será negociado)</li>
-                </ul>
-                <a href="https://api.whatsapp.com/send?phone=5511941150619&text=Olá, gostaria saber sobre o serviço de projetista que você oferece."style="text-decoration:none;color: white;"><button type="button" class="w-100 btn btn-lg btn-secondary">Saiba Mais</button></a>
-              </div>
-            </div>
-          </div>
-          <div class="col">
-            <div class="card mb-4 rounded-3 shadow-sm">
-              <div class="card-header py-3">
-                <h4 class="my-0 fw-normal">Mecânico de linha branca</h4>
-              </div>
-              <div class="card-body">
-                <ul class="list-unstyled mt-3 mb-4">
-                  <li>Micro-ondas, geladeiras e máquina de lavar</li>
-                  <li>Montagem de câmara fria e instalação de ar-condicionado</li>
-                </ul>
-                <a href="https://api.whatsapp.com/send?phone=5511949378990&text=Olá, gostaria saber sobre o serviço de mecânico de linha branca."style="text-decoration:none;color: white;"><button type="button" class="w-100 btn btn-lg btn-secondary">Saiba Mais (Friomeca)</button></a>
-              </div>
-            </div>
-          </div>          
-        </div>
-
-        <h2 class="display-6 text-center mb-4" hidden>Detalhes</h2>
-
-        <div class="table-responsive" hidden>
-          <table class="table text-center">
-            <thead>
-              <tr>
-                <th style="width: 34%;"></th>
-                <th style="width: 22%;">Usabilidade</th>
-                <th style="width: 22%;">Suporte (1 Mês)</th>
-                <th style="width: 22%;">Variação de estilização</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row" class="text-start">Sistema de agenda</th>
-                <td><svg class="bi" width="24" height="24"><use xlink:href="#check"/></svg></td>
-                <td><svg class="bi" width="24" height="24"><use xlink:href="#check"/></svg></td>
-                <td></td>
-              </tr>
-              <tr>
-                <th scope="row" class="text-start" style="text-decoration: line-through;">Plataforma IoT</th>
-                <td><svg class="bi" width="24" height="24"><use xlink:href="#check"/></svg></td>
-                <td><svg class="bi" width="24" height="24"><use xlink:href="#check"/></svg></td>
-                <td></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </main>
+  </footer>
+  <dialog id="gallery" aria-labelledby="gal-title">
+    <div class="dialog-top">
+      <h2 id="gal-title">Galeria do simulador</h2>
+      <button class="circle" aria-label="Fechar galeria" data-close autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
     </div>
-    <footer>
-      <div class="row">
-        <div class="col-12 col-md" align="center">
-          <img class="mb-2" src="teste.png" alt="" width="10%" height="auto">
-          <a name="footer">        
-          <small class="d-block mb-3 text-white">Copyright © - Todos os direitos reservados</small>
-          <small class="d-block mb-3 text-white">Williansmarianos@gmail.com</small>         
-        </div>
+    <div class="stage"><img alt="" id="shot"></div>
+    <div class="gal-footer">
+      <div aria-live="polite" aria-atomic="true"><span id="numero"></span><strong id="titulo"></strong></div>
+      <div class="pager">
+        <button class="circle" data-step="-1" aria-label="Imagem anterior"><svg aria-hidden="true" class="back"><use href="#arrow"/></svg></button>
+        <button class="circle" data-step="1" aria-label="Próxima imagem"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
       </div>
-    </footer>
-    <script src='scripts.js'></script>
-  </body>
+    </div>
+  </dialog>
+  <dialog id="info" aria-labelledby="credit-title">
+    <div class="dialog-top">
+      <h2 id="credit-title">Créditos das imagens</h2>
+      <button class="circle" aria-label="Fechar créditos" data-close autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <p>A galeria mostra capturas do guia 7.2 do simulador oficinaiot. A capa com o drone é uma ilustração conceitual gerada com IA.</p>
+    <p>Os três cenários são fictícios. As fotografias de referência vêm do Unsplash.</p>
+    <ul>
+      <li>Cidade — <a href="https://unsplash.com/photos/a-view-of-a-city-from-a-distance-rm9uMJP8o18" target="_blank" rel="noopener noreferrer">Filipe Freitas</a></li>
+      <li>Campo — <a href="https://unsplash.com/photos/an-aerial-view-of-a-field-of-crops-_rdsZ-O_SiM" target="_blank" rel="noopener noreferrer">Francesco Ungaro</a></li>
+      <li>Relevo — <a href="https://unsplash.com/photos/a-large-group-of-buildings-with-a-mountain-in-the-background-lNfWMlkQIhA" target="_blank" rel="noopener noreferrer">Jean Carlos</a></li>
+    </ul>
+  </dialog>
+</body>
 </html>
