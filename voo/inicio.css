@@ -75,6 +75,10 @@ nav a:hover,nav button:hover,.bottom a:not(.brand):hover,.bottom button:hover,.s
 .badge { width:fit-content; background:#101c2c61; border:1px solid #ffffff38; padding:8px 15px; border-radius:99px; font-size:11px }
 .badge:before { content:""; display:block; background:var(--orange); width:8px; height:8px; border-radius:50%; box-shadow:0 0 0 4px #ff763320,0 0 12px #ff6729a6 }
 h1 { margin:clamp(22px,1.85vw,32px) 0 0 -.052em; font-size:clamp(74px,min(8.04vw,13.6vh),144px); font-weight:730; letter-spacing:-.073em; line-height:.96 }
+.hero:not(.scene) h1 { font-size:clamp(53px,min(6.35vw,11.4vh),116px) }
+@media (max-width:800px) {
+  .hero:not(.scene) h1 { font-size:clamp(42px,13.15vw,89px) }
+}
 #resumo { font-size:clamp(18px,1.45vw,24px); line-height:1.52; letter-spacing:-.017em; max-width:min(25em,43vw); color:#eff2f7; margin-top:clamp(22px,2vw,32px); text-wrap:pretty; text-shadow:0 1px 6px #080c1660 }
 .actions { margin-top:clamp(30px,2.65vw,48px); display:flex; flex-wrap:wrap; gap:14px }
 .hero-bottom,.pager,.count,.scroll { display:flex; align-items:center }
@@ -126,31 +130,83 @@ figcaption button:hover { text-decoration:underline }
 .learning,.social { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:8% }
 .copy .lead + .lead,.project .lead + .lead { margin-top:15px }
 .copy strong { color:var(--ink); font-weight:650 }
-.garden {
-  --signal:#87ebc5; --value:48%;
-  color:white; background:radial-gradient(ellipse at 20% 30%,#1d374a,transparent 66%),#0d1b2a;
-  border-radius:22px; padding:clamp(25px,3vw,50px); box-shadow:0 18px 46px #11203518; min-width:0;
+.learning { grid-template-columns:39fr 55fr; gap:6% }
+.inquiry { margin-top:24px; border-top:1px solid var(--line) }
+.inquiry details { border-bottom:0 }
+.inquiry details summary { padding:4px 0 16px; font-size:17px }
+.twin {
+  --signal:#ff9160; color:white; min-width:0; overflow:hidden; position:relative;
+  background:radial-gradient(ellipse at 45% 22%,#294c62 0,transparent 67%),#0d1b2a;
+  border-radius:22px; padding:clamp(21px,2vw,33px); box-shadow:0 16px 45px #1120351c;
 }
-.garden.dry { --signal:#ff9b62 }
-.garden-heading { display:flex; align-items:center; justify-content:space-between; gap:8px }
-.garden h3 { font-size:clamp(20px,1.7vw,30px); font-weight:620; letter-spacing:-.04em; margin:0 }
-.garden-heading span { font-size:11px; letter-spacing:.09em; text-transform:uppercase; font-weight:600; border:1px solid #ffffff43; border-radius:99px; padding:5px 11px; color:#dae5ed }
-.reading { display:grid; grid-template-columns:1.23fr 1fr; align-items:center; gap:4%; margin:24px 0 9px }
-.reading img { width:100%; height:auto; max-width:270px }
-.reading label { display:block; font-size:clamp(14px,1.1vw,18px); color:#c4d3e0; letter-spacing:-.01em }
-.meter { display:flex; align-items:baseline; gap:4px; line-height:1; font-size:clamp(57px,5.2vw,90px); font-weight:600; letter-spacing:-.068em; margin:6px 0 11px }
-.meter small { font-weight:400; font-size:.53em; color:#d8e3eb }
-#notice { color:var(--signal); display:flex; align-items:center; gap:9px; font-size:clamp(14px,1.15vw,19px); font-weight:600 }
-#notice:before { content:""; height:8px; width:8px; background:currentColor; border-radius:50% }
-#moisture {
-  display:block; width:100%; height:40px; margin:0; cursor:pointer; appearance:none;
-  background:linear-gradient(to right,var(--signal) var(--value),#496071 var(--value)) center / 100% 5px no-repeat;
+.twin[data-sky="night"] { background:radial-gradient(ellipse at 45% 24%,#1b3551,transparent 65%),#091423 }
+.district-head { display:flex; align-items:center; justify-content:space-between; gap:6px }
+.district-head h3 { font-size:clamp(21px,1.75vw,30px); line-height:1.2; font-weight:625; letter-spacing:-.04em; margin:0 }
+.district-head span { font-weight:550; text-transform:uppercase; letter-spacing:.09em; font-size:11px; border:1px solid #ffffff42; color:#ecf4fa; padding:6px 11px; border-radius:20px }
+.city-map { margin:9px auto; width:100%; max-width:690px; aspect-ratio:1400/922; position:relative }
+.city-map img,.leaders { width:100%; height:100%; position:absolute; inset:0 }
+.city-map img { filter:drop-shadow(0 11px 14px #02091450) }
+.city-map .night { opacity:0 }
+[data-sky="dusk"] .night { opacity:.55 }
+[data-sky="night"] .night { opacity:1 }
+.leaders { pointer-events:none; stroke:white; stroke-width:3; filter:drop-shadow(0 1px 3px #0c1b29ca) }
+.leaders circle { fill:#fb733b; stroke-width:4 }
+.pin { position:absolute; transform:translate(-50%,-50%); color:white; padding:7px 11px; border:1px solid #fff9; border-radius:22px; background:#0b1928f7; font-weight:625; font-size:clamp(13px,1.05vw,16px); white-space:nowrap; box-shadow:0 3px 12px #04162347; display:flex; align-items:center; gap:6px; font-variant-numeric:tabular-nums }
+.pin:after { content:""; position:absolute; inset:-5px 0 }
+.pin svg { color:#74e3ec; width:1.3em; height:1.3em }
+.pin:hover { border-color:white; background:#1b4053 }
+.pin[aria-pressed=true] { color:#081522; background:var(--signal); border-color:var(--signal) }
+.pin[aria-pressed=true] svg { color:inherit }
+.pin:focus-visible { outline-color:white }
+.rain { left:46.5%; top:12% }
+.water { left:42.8%; top:78.2% }
+.road { left:16.8%; top:41.6% }
+.lamp { left:79.3%; top:44.6% }
+.observation { border-top:1px solid #ffffff35; display:flex; justify-content:space-between; align-items:center; padding:17px 0 13px; gap:8px }
+.observation h4 { font-size:clamp(17px,1.3vw,21px); line-height:1.25; letter-spacing:-.025em; font-weight:600; margin:0 }
+.observation p { color:#b9cbd8; font-size:14px; margin-top:2px }
+.observation strong { display:block; font-size:clamp(23px,1.9vw,32px); font-variant-numeric:tabular-nums; margin-top:3px; font-weight:650; letter-spacing:-.035em; line-height:1.15 }
+.history { width:47%; height:auto; max-width:302px }
+.clock,.scrub div { display:flex; align-items:center; justify-content:space-between }
+.clock { gap:18px; font-variant-numeric:tabular-nums }
+.clock .circle { height:42px; width:42px }
+#time { font-size:19px; font-weight:640; letter-spacing:-.02em }
+.scrub { flex:1; min-width:0 }
+.scrub div { color:#c0d3e3; font-size:12px; margin-top:-6px; line-height:1.2; pointer-events:none }
+#hour {
+  margin:0; padding:0; cursor:pointer; display:block; width:100%; height:40px; appearance:none;
+  background:linear-gradient(to right,var(--signal) var(--value,50%),#607181 var(--value,50%)) center / 100% 4px no-repeat;
 }
-#moisture::-webkit-slider-thumb { appearance:none; background:white; border:4px solid var(--signal); width:23px; height:23px; border-radius:50%; box-shadow:0 2px 6px #050f1f88 }
-#moisture::-moz-range-thumb { background:white; border:4px solid var(--signal); width:16px; height:16px; border-radius:50%; box-shadow:0 2px 6px #050f1f88 }
-.scale { display:flex; justify-content:space-between; font-size:13px; color:#d0dce6; margin-top:-4px }
-#explain { font-size:clamp(15px,1.05vw,18px); color:#d8e4ed; margin-top:18px; line-height:1.55 }
-#explain strong { color:white }
+#hour::-webkit-slider-thumb { appearance:none; width:21px; height:21px; background:white; border:4px solid var(--signal); border-radius:50% }
+#hour::-moz-range-thumb { width:14px; height:14px; background:white; border:4px solid var(--signal); border-radius:50% }
+@media(max-width:1050px) {
+  .twin { padding:20px }
+  .pin { font-size:12px; padding:6px 9px; gap:4px }
+  .learning { grid-template-columns:41fr 54fr }
+}
+@media(max-width:560px) {
+  .twin { padding:19px 15px; margin-inline:-5px; border-radius:18px }
+  .district-head h3 { font-size:19px }
+  .district-head span { font-size:9px; padding:5px 8px; letter-spacing:.055em }
+  .pin { font-size:11px; padding:6px 8px; gap:4px }
+  .observation h4 { font-size:16px }
+  .observation p { font-size:12px }
+  .observation strong { font-size:20px }
+  .observation { padding-top:13px; padding-bottom:7px }
+  .city-map { margin:13px auto }
+  .clock { gap:12px }
+  .clock .circle { width:38px; height:38px }
+  .clock svg { width:17px }
+  #time { font-size:16px }
+  .history { width:43% }
+  .scrub div { font-size:11px }
+}
+@media(max-width:360px) {
+  .district-head h3 { font-size:16px }
+  .district-head span { font-size:8px; padding:4px 6px }
+  .pin { padding-inline:5px; gap:3px; font-size:10px }
+  .observation h4 { font-size:14px }
+}
 
 /* Projeto social */
 .social { border-top:1px solid var(--line) }
@@ -195,14 +251,11 @@ dialog::backdrop { background:#050e1af5; backdrop-filter:blur(9px) }
   .top { grid-template-columns:auto 1fr auto }
   nav { justify-self:center }
   .learning,.social { gap:5% }
-  .reading { grid-template-columns:1fr 1fr }
-  .garden { padding:24px }
-  .garden-heading span { font-size:10px; letter-spacing:.06em; padding:5px 8px }
 }
 @media (max-width:1050px) {
   .wrap { width:88% }
   nav { gap:21px; font-size:14px }
-  .hero h1 { font-size:8.25vw }
+  .hero.scene h1 { font-size:8.25vw }
   .actions { gap:10px }
   .actions .pill { font-size:15px; padding:0 20px; gap:12px; min-height:51px }
   .project { gap:5%; grid-template-columns:45fr 55fr }
@@ -233,9 +286,6 @@ dialog::backdrop { background:#050e1af5; backdrop-filter:blur(9px) }
   #resumo { max-width:27em; margin-top:20px }
   .hero-bottom { padding-block:8px 28px }
   .project,.places,.learning,.social { grid-template-columns:1fr; gap:40px }
-  .reading img { justify-self:center }
-  .garden { padding:clamp(23px,5.4vw,42px) }
-  .meter { font-size:clamp(48px,12vw,80px) }
   .section { padding-block:65px }
   .places { margin-top:28px; gap:18px }
   .places button { min-height:340px }
@@ -250,9 +300,6 @@ dialog::backdrop { background:#050e1af5; backdrop-filter:blur(9px) }
   .top { height:71px; gap:10px }
   .brand { font-size:22px }
   .emblem { width:52px }
-  .garden-heading span { font-size:10px; padding:4px 8px; letter-spacing:.05em }
-  .reading { grid-template-columns:1fr 1fr; gap:3% }
-  .reading label,#notice { font-size:13px }
   .learning,.social { gap:29px }
   .hero .contact { display:none }
   .menu-contact { display:block }
@@ -283,12 +330,6 @@ dialog::backdrop { background:#050e1af5; backdrop-filter:blur(9px) }
   .place-text { padding:24px }
 }
 @media (max-width:374px) {
-  .garden { padding:18px }
-  .garden-heading span { font-size:9px }
-  .garden h3 { font-size:17px }
-  .reading { grid-template-columns:.9fr 1fr }
-  .reading label,#notice { font-size:12px }
-  .meter { font-size:43px }
   .switch button { padding-inline:15px }
   .actions .pill { min-height:46px; padding:0 11px; gap:6px }
   .actions .secondary svg { display:none }

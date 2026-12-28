@@ -88,8 +88,10 @@ const heading = find("h1");
 const summary = find("#resumo");
 const badge = find(".badge");
 const openImage = find(".actions .secondary");
+const primaryAction = find(".actions .primary");
+const mainBadge = badge.textContent;
 const scenes = [
-  ["voo", "Simulador", "de drones", summary.textContent, 0],
+  ["voo", "Gêmeo digital", "urbano", summary.textContent, 0],
   ["cidade", "Parque", "Aurora", "Sobrevoe o centro do bairro e veja o que acontece nas ruas quando o nível da água no canal aumenta.", 3],
   ["fazenda", "Fazenda", "Ipê", "Planeje um voo sobre os silos e descubra em qual parte da fazenda o solo está mais seco.", 4],
   ["encosta", "Vila", "Encosta", "Acompanhe a chuva e compare a umidade do solo no alto e na base de uma encosta com cinco patamares.", 5]
@@ -100,7 +102,9 @@ function moveScene(step) {
   const [image, line1, line2, description, shot] = scenes[currentScene];
   find(".hero").classList.toggle("scene", currentScene !== 0);
   find("#fundo").src = "voo/" + image + ".webp";
-  badge.textContent = currentScene ? "Foto de referência" : "Online em breve";
+  badge.textContent = currentScene ? "Foto de referência" : mainBadge;
+  primaryAction.href = currentScene > 1 ? "#projeto" : "#iot";
+  primaryAction.firstChild.textContent = currentScene > 1 ? "Ver simulador " : "Explorar o bairro ";
   heading.replaceChildren(line1, document.createElement("br"), line2, heading.querySelector("span"));
   summary.textContent = description;
   openImage.dataset.shot = String(shot);
@@ -117,22 +121,78 @@ find(".hero-bottom .pager").addEventListener("keydown", e => {
 });
 all('a[href="#inicio"]').forEach(link => link.addEventListener("click", () => moveScene(-currentScene)));
 
-// Demonstração local. Nenhuma leitura é coletada ou enviada a um dispositivo.
-const moisture = find("#moisture");
-const notice = find("#notice");
-function updateGarden() {
-  const value = moisture.valueAsNumber;
-  const belowLimit = value < 30;
-  find("#amount").textContent = value;
-  moisture.setAttribute("aria-valuetext", value + "%");
-  moisture.style.setProperty("--value", value + "%");
-  find(".garden").classList.toggle("dry", belowLimit);
-  const message = belowLimit ? "Aviso de rega" : "Sem aviso";
-  if (notice.textContent !== message) notice.textContent = message;
+// Série didática do Parque Aurora. Cada coluna representa 30 minutos, de 14h a 20h.
+const points = {
+  rain:  { name: "Estação norte", label: "Intensidade da chuva", unit: "mm/h", values: [0, 2, 6, 12, 28, 0, 0, 0, 0, 0, 0, 0, 0] },
+  water: { name: "Canal da praça", label: "Nível da água", unit: "cm", values: [12, 12, 14, 17, 23, 34, 42, 39, 34, 26, 21, 17, 15] },
+  road:  { name: "Avenida sul", label: "Fluxo de veículos", unit: "veíc/min", values: [28, 33, 35, 32, 20, 36, 54, 71, 82, 65, 49, 38, 30] },
+  lamp:  { name: "Poste da alameda", label: "Potência da lâmpada", unit: "W", values: [0, 0, 0, 0, 0, 0, 0, 0, 28, 55, 55, 55, 55] }
+};
+const pins = all(".pin");
+const hour = find("#hour");
+const play = find("#play");
+const last = Number(hour.max);
+const timeLabel = index => (14 + Math.floor(index / 2)) + (index % 2 ? "h30" : "h00");
+let selected = "water";
+let clockTimer = null;
+
+function renderTwin() {
+  const index = hour.valueAsNumber;
+  const time = timeLabel(index);
+  find("#time").textContent = time;
+  hour.setAttribute("aria-valuetext", time);
+  hour.style.setProperty("--value", index * 100 / last + "%");
+  find(".twin").dataset.sky = index < 8 ? "day" : index === 8 ? "dusk" : "night";
+  for (const pin of pins) {
+    const key = pin.dataset.point;
+    const point = points[key];
+    const reading = point.values[index] + " " + point.unit;
+    pin.querySelector("span").textContent = reading;
+    pin.setAttribute("aria-label", point.name + ", " + point.label + ", " + reading);
+    pin.setAttribute("aria-pressed", String(selected === key));
+  }
+  const {name, label, values, unit} = points[selected];
+  find("#point-title").textContent = name;
+  find("#point-label").textContent = label;
+  find("#point-value").textContent = values[index] + " " + unit;
+  const peak = Math.max(...values);
+  const samples = values.map((v,i) => [6 + i * 252 / last, 76 - v * 64 / peak]);
+  const line = "M" + samples.map(p => p.join(",")).join(" L");
+  find("#area").setAttribute("d", line + " L258 76 H6 Z");
+  find("#series").setAttribute("d", line);
+  const [x,y] = samples[index];
+  find("#position").setAttribute("d", "M" + x + " 10 V76");
+  find("#sample").setAttribute("cx", x);
+  find("#sample").setAttribute("cy", y);
+  find(".history").setAttribute("aria-label", label + " de 14h a 20h. " +
+    values.map((v,i) => timeLabel(i) + ", " + v + " " + unit).join(". "));
 }
-moisture.addEventListener("input", updateGarden);
-window.addEventListener("pageshow", updateGarden);
-updateGarden();
+function pauseTwin() {
+  clearInterval(clockTimer);
+  clockTimer = null;
+  play.setAttribute("aria-label", "Reproduzir simulação");
+  play.querySelector("path").setAttribute("d", "M7 4l13 8-13 8z");
+}
+function advanceTwin() {
+  hour.value = (hour.valueAsNumber + 1) % (last + 1);
+  renderTwin();
+  if (hour.valueAsNumber === last) pauseTwin();
+}
+play.addEventListener("click", () => {
+  if (clockTimer !== null) return pauseTwin();
+  play.setAttribute("aria-label", "Pausar simulação");
+  play.querySelector("path").setAttribute("d", "M6 5h4v14H6z M14 5h4v14h-4z");
+  clockTimer = setInterval(advanceTwin, 1700);
+  advanceTwin();
+});
+hour.addEventListener("input", () => { pauseTwin(); renderTwin(); });
+pins.forEach(pin => pin.addEventListener("click", () => {
+  selected = pin.dataset.point;
+  renderTwin();
+}));
+document.addEventListener("visibilitychange", () => { if (document.hidden) pauseTwin(); });
+window.addEventListener("pageshow", renderTwin);
+renderTwin();
 
 const views = all(".board-views button");
 views.forEach(button => {
