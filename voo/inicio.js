@@ -93,7 +93,7 @@ const openImage = find(".actions .secondary");
 const primaryAction = find(".actions .primary");
 const mainBadge = badge.textContent;
 const scenes = [
-  ["franco-da-rocha", "Gêmeo digital", "urbano", summary.textContent, 0],
+  ["franco-miniatura", "Gêmeo digital", "urbano", summary.textContent, 0],
   ["cidade", "Parque", "Aurora", "Sobrevoe o centro do bairro e veja o que acontece nas ruas quando o nível da água no canal aumenta.", 3],
   ["fazenda", "Fazenda", "Ipê", "Planeje um voo sobre os silos e descubra em qual parte da fazenda o solo está mais seco.", 4],
   ["encosta", "Vila", "Encosta", "Acompanhe a chuva e compare a umidade do solo no alto e na base de uma encosta com cinco patamares.", 5]
