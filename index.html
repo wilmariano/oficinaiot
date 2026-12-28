@@ -3,30 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>oficinaiot — Simulador de drones</title>
-  <meta name="description" content="Em breve, pilote drones em maquetes 3D e acompanhe dados de sensores. Conheça o simulador educacional da oficinaiot e explore três cenários de voo.">
+  <title>oficinaiot — Internet das Coisas, simulador de drones e CircuITO</title>
+  <meta name="description" content="Aprenda como funciona a Internet das Coisas com uma horta virtual, explore o simulador de drones e crie placas para impressão 3D no CircuITO, nosso projeto social gratuito.">
   <meta name="theme-color" content="#0a131f">
   <link rel="canonical" href="https://oficinaiot.com.br/">
-  <meta property="og:title" content="oficinaiot — Simulador de drones">
-  <meta property="og:description" content="Cidades, fazendas e encostas em 3D. Conheça o projeto e veja imagens do simulador que estará online em breve.">
+  <meta property="og:title" content="oficinaiot — Internet das Coisas na prática">
+  <meta property="og:description" content="Experimente uma horta conectada, conheça o simulador de drones e crie placas no CircuITO, nosso projeto social de educação maker.">
   <meta property="og:image" content="https://oficinaiot.com.br/voo/voo.webp">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:url" content="https://oficinaiot.com.br/">
-  <link rel="icon" href="voo/marca.svg" type="image/svg+xml">
+  <link rel="icon" href="voo/marca.svg?v=3" type="image/svg+xml">
   <link rel="preload" href="voo/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="voo/inicio.css?v=2">
-  <script src="voo/inicio.js" defer></script>
+  <link rel="stylesheet" href="voo/inicio.css?v=3">
+  <script src="voo/inicio.js?v=3" defer></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="definitions" aria-hidden="true">
-    <symbol id="drone" viewBox="0 0 44 44">
-      <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
-        <circle cx="10.5" cy="10.5" r="8.1"/><circle cx="33.5" cy="10.5" r="8.1"/>
-        <circle cx="10.5" cy="33.5" r="8.1"/><circle cx="33.5" cy="33.5" r="8.1"/>
-        <path d="m10.5 10.5 23 23m0-23-23 23" stroke-width="3.4"/>
-      </g><circle cx="22" cy="22" r="5.3" fill="var(--orange)" stroke="none"/>
-    </symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M3.5 12h17m-7-7 7 7-7 7"/></symbol>
     <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="photos" viewBox="0 0 24 24"><rect x="5.5" y="3" width="16" height="15" rx="2.5"/><path d="M2 7v11.5A2.5 2.5 0 0 0 4.5 21h13M6 15l4-4 3 3 4.5-5 4 4"/><circle cx="11" cy="7.5" r="1" fill="currentColor" stroke="none"/></symbol>
@@ -34,7 +27,7 @@
     <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
     <symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.9" r="1.1" fill="currentColor" stroke="none"/></symbol>
   </svg>
-  <a href="#projeto" class="skip">Ir para o projeto</a>
+  <a href="#iot" class="skip">Ir para o conteúdo</a>
   <main>
     <section id="inicio" class="hero" aria-label="Destaques" aria-roledescription="carrossel">
       <div class="sky" aria-hidden="true">
@@ -42,13 +35,15 @@
       </div>
       <header class="top wrap">
         <a class="brand" href="#inicio" aria-label="oficinaiot, início">
-          <svg aria-hidden="true"><use href="#drone"/></svg><span>oficina<b>iot</b></span>
+          <span class="emblem"><img src="teste.png" alt="" width="500" height="500"></span><span>oficina<b>iot</b></span>
         </a>
         <button class="mobile circle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span></button>
         <nav id="menu" aria-label="Principal">
           <a href="#inicio" class="active">Início</a>
-          <a href="#projeto">O projeto</a>
+          <a href="#iot">Internet das Coisas</a>
+          <a href="#projeto">Simulador</a>
           <a href="#cenarios">Cenários</a>
+          <a href="#circuito">CircuITO</a>
           <button data-shot="0">Galeria</button>
           <a href="#contato" class="menu-contact">Contato</a>
         </nav>
@@ -59,7 +54,7 @@
           <span class="badge">Online em breve</span>
           <div aria-live="polite" aria-atomic="true">
             <h1>Simulador<br>de drones<span>.</span></h1>
-            <p id="resumo">Explore cidades, fazendas e encostas em 3D. Planeje voos e acompanhe dados de sensores em tempo real.</p>
+            <p id="resumo">Explore a Internet das Coisas em voo. Sobrevoe maquetes em 3D e acompanhe os dados de sensores em tempo real.</p>
           </div>
           <div class="actions">
             <a href="#projeto" class="pill primary">Conhecer o projeto <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -68,7 +63,7 @@
         </div>
       </div>
       <div class="hero-bottom wrap">
-        <a class="scroll" href="#projeto"><svg viewBox="0 0 24 32" aria-hidden="true"><rect x="3" y="1.5" width="18" height="29" rx="9"/><path d="M12 8v5"/></svg>Role para explorar</a>
+        <a class="scroll" href="#iot"><svg viewBox="0 0 24 32" aria-hidden="true"><rect x="3" y="1.5" width="18" height="29" rx="9"/><path d="M12 8v5"/></svg>Role para explorar</a>
         <div class="pager">
           <div class="count" aria-hidden="true"><strong id="atual">01</strong><span class="track"></span>04</div>
           <button class="circle" data-change="-1" aria-label="Destaque anterior"><svg class="back" aria-hidden="true"><use href="#arrow"/></svg></button>
@@ -76,11 +71,35 @@
         </div>
       </div>
     </section>
+    <section class="wrap section learning" id="iot" aria-labelledby="iot-title">
+      <div class="copy">
+        <p class="eyebrow">Internet das Coisas</p>
+        <h2 id="iot-title">Como a horta avisa que o solo secou<span>?</span></h2>
+        <p class="lead">Na <strong>Internet das Coisas (IoT)</strong>, objetos conectados trocam dados pela rede. Na horta da escola, por exemplo, a turma pode acompanhar a umidade da terra mesmo longe do canteiro.</p>
+        <p class="lead">Um sensor faz a leitura no solo. Uma placa como o ESP32 envia o valor por Wi-Fi ao painel. Quando a umidade cai abaixo do limite escolhido pela turma, aparece um aviso.</p>
+        <p class="lead">E se a turma quiser automatizar a rega? A mesma placa pode enviar um comando para abrir uma válvula. Esse princípio também serve para acender as luzes de uma sala ou controlar a ventilação de uma estufa.</p>
+      </div>
+      <div class="garden" role="group" aria-labelledby="garden-title">
+        <div class="garden-heading"><h3 id="garden-title">Horta conectada</h3><span>Simulação</span></div>
+        <div class="reading">
+          <img src="voo/horta.svg" alt="Sensor de umidade na terra de um vaso transmitindo a leitura sem fio" width="248" height="218" loading="lazy">
+          <div>
+            <label for="moisture">Umidade do solo</label>
+            <div class="meter" aria-hidden="true"><span id="amount">48</span><small>%</small></div>
+            <span role="status" id="notice">Sem aviso</span>
+          </div>
+        </div>
+        <input id="moisture" type="range" min="0" max="100" value="48" step="1" aria-describedby="explain" aria-valuetext="48%">
+        <div class="scale" aria-hidden="true"><span>0%</span><span>100%</span></div>
+        <p id="explain">Mova o controle para menos de <strong>30%</strong> e veja o aviso de rega. O limite é apenas um exemplo para esta simulação.</p>
+      </div>
+    </section>
     <section class="wrap section project" id="projeto" aria-labelledby="sobre">
       <div>
-        <p class="eyebrow">O projeto</p>
+        <p class="eyebrow">Simulador de drones</p>
         <h2 id="sobre">Uma sala de aula<br> vista do alto<span>.</span></h2>
-        <p class="lead">O simulador da oficinaiot reúne pilotagem, modelagem 3D e internet das coisas. Em uma oficina, a turma pode criar uma maquete do próprio bairro e investigar o que muda quando chove.</p>
+        <p class="lead">O que acontece no seu bairro quando chove? No simulador, a turma pode criar uma maquete em 3D, sobrevoar as ruas e comparar a chuva com o nível da água no canal.</p>
+        <p class="lead">Para começar, use dados simulados. Com uma estação conectada, também é possível levar as leituras de sensores reais para a maquete pelo protocolo MQTT.</p>
         <div class="features">
           <details open name="recursos" data-image="0">
             <summary>Voos e sensores</summary>
@@ -126,6 +145,26 @@
         </button>
       </div>
     </section>
+    <section class="section wrap social" id="circuito" aria-labelledby="circuit-title">
+      <div class="copy">
+        <p class="eyebrow">Projeto social</p>
+        <h2 id="circuit-title"><img src="voo/circuito.svg" width="54" height="54" loading="lazy" alt="">Circu<span>ITO</span></h2>
+        <p class="lead">O CircuITO é um projeto social gratuito da oficinaiot para aprender eletrônica com arte e impressão 3D. Foi pensado para oficinas em escolas, Fab Labs e espaços maker.</p>
+        <p class="lead">Comece com um desenho ou um exemplo pronto. No navegador, revise as trilhas e os furos e exporte a placa e a caixa em STL. Depois da impressão, use fita de cobre para fazer as conexões entre os componentes.</p>
+        <p class="lead">Para a primeira montagem da turma, abra <strong>Exemplos</strong> e escolha <strong>Acenda o LED</strong>.</p>
+        <a href="https://circuito.oficinaiot.com.br/" target="_blank" rel="noopener noreferrer" class="pill open-circuit">Abrir o CircuITO <svg aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+      <figure class="board">
+        <div class="board-views">
+          <img src="voo/borboleta-aberta.webp" id="butterfly" alt="Placa Borboleta com trilhas de cobre, suspensa sobre os quatro apoios da caixa" width="1680" height="1295" loading="lazy">
+          <div class="switch" role="group" aria-label="Vista da caixa Borboleta">
+            <button data-view="aberta" aria-pressed="true">Aberta</button>
+            <button data-view="montada" aria-pressed="false">Montada</button>
+          </div>
+        </div>
+        <figcaption>Modelo Borboleta do CircuITO. A placa é a própria tampa da caixa.</figcaption>
+      </figure>
+    </section>
   </main>
   <footer id="contato">
     <div class="wrap">
@@ -134,7 +173,7 @@
         <a href="https://www.instagram.com/oficinaiot/" target="_blank" rel="noopener noreferrer" class="pill secondary"><svg aria-hidden="true"><use href="#ig"/></svg> @oficinaiot <svg aria-hidden="true"><use href="#out"/></svg></a>
       </div>
       <div class="bottom">
-        <a href="#inicio" class="brand" aria-label="oficinaiot, início"><svg aria-hidden="true"><use href="#drone"/></svg><span>oficina<b>iot</b></span></a>
+        <a href="#inicio" class="brand" aria-label="oficinaiot, início"><span class="emblem"><img src="teste.png" alt="" width="500" height="500"></span><span>oficina<b>iot</b></span></a>
         <button id="creditos">Créditos das imagens</button>
         <a href="#inicio">Voltar ao topo <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
@@ -160,6 +199,7 @@
       <button class="circle" aria-label="Fechar créditos" data-close autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
     </div>
     <p>A galeria mostra capturas do guia 7.2 do simulador oficinaiot. A capa com o drone é uma ilustração conceitual gerada com IA.</p>
+    <p>As duas vistas da placa Borboleta foram geradas com o próprio CircuITO.</p>
     <p>Os três cenários são fictícios. As fotografias de referência vêm do Unsplash.</p>
     <ul>
       <li>Cidade — <a href="https://unsplash.com/photos/a-view-of-a-city-from-a-distance-rm9uMJP8o18" target="_blank" rel="noopener noreferrer">Filipe Freitas</a></li>

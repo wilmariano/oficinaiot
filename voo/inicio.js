@@ -116,3 +116,33 @@ find(".hero-bottom .pager").addEventListener("keydown", e => {
   if (e.key === "ArrowLeft") moveScene(-1);
 });
 all('a[href="#inicio"]').forEach(link => link.addEventListener("click", () => moveScene(-currentScene)));
+
+// Demonstração local. Nenhuma leitura é coletada ou enviada a um dispositivo.
+const moisture = find("#moisture");
+const notice = find("#notice");
+function updateGarden() {
+  const value = moisture.valueAsNumber;
+  const belowLimit = value < 30;
+  find("#amount").textContent = value;
+  moisture.setAttribute("aria-valuetext", value + "%");
+  moisture.style.setProperty("--value", value + "%");
+  find(".garden").classList.toggle("dry", belowLimit);
+  const message = belowLimit ? "Aviso de rega" : "Sem aviso";
+  if (notice.textContent !== message) notice.textContent = message;
+}
+moisture.addEventListener("input", updateGarden);
+window.addEventListener("pageshow", updateGarden);
+updateGarden();
+
+const views = all(".board-views button");
+views.forEach(button => {
+  button.addEventListener("click", () => {
+    const mode = button.dataset.view;
+    const model = find("#butterfly");
+    model.src = "voo/borboleta-" + mode + ".webp";
+    model.alt = mode === "montada"
+      ? "Caixa montada com a placa Borboleta como tampa"
+      : "Placa Borboleta com trilhas de cobre, suspensa sobre os quatro apoios da caixa";
+    views.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+  });
+});

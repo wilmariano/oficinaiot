@@ -1,0 +1,36 @@
+<svg viewBox="0 0 248 218" xmlns="http://www.w3.org/2000/svg">
+  <title>Leitura da umidade do solo</title>
+  <defs>
+    <linearGradient id="ceramica" x1="0" x2="1" y1=".4" y2=".6">
+      <stop stop-color="#ffaf76"/><stop offset=".52" stop-color="#ec8049"/><stop offset="1" stop-color="#a44932"/>
+    </linearGradient>
+    <linearGradient id="folha" x1="0" y1="0" x2=".7" y2=".9">
+      <stop stop-color="#bce984"/><stop offset="1" stop-color="#22ad7e"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="115" cy="201" rx="91" ry="10" fill="#020811" opacity=".43"/>
+  <path d="M48 119h132l-14 70c-3 19-99 19-103 0z" fill="url(#ceramica)"/>
+  <path d="M48 119h132l-5 23c-20 15-101 15-122 0z" fill="#712b25" opacity=".47"/>
+  <path d="M40 111c0 22 148 22 148 0v18c-2 22-146 22-148 0z" fill="url(#ceramica)"/>
+  <ellipse cx="114" cy="111" rx="74" ry="17.5" fill="#ffb477"/>
+  <ellipse cx="114" cy="112" rx="66" ry="13.5" fill="#4f302d"/>
+  <path d="M58 114l11-3m16 7 6-1m35-7 6 1m4 9 8-1m16-5 6-1M75 106h7m26 15h4" stroke="#95624b" stroke-linecap="round" stroke-width="3"/>
+  <path d="M103 112q-2-47-21-74m17 58Q79 71 49 69m42-4q26-24 44-25" fill="none" stroke="#6ac782" stroke-width="5" stroke-linecap="round"/>
+  <path d="M90 60Q42 58 48 9q54 5 42 51" fill="url(#folha)"/>
+  <path d="M89 58Q84 31 48 9q-5 45 41 49" fill="#11795d" opacity=".64"/>
+  <path d="M97 59Q102 16 158 18q-8 57-61 41" fill="url(#folha)"/>
+  <path d="M97 59q16-18 40-25L158 18q-8 57-61 41" fill="#116b51" opacity=".6"/>
+  <path d="M84 81Q67 47 14 61q19 48 70 20" fill="url(#folha)"/>
+  <path d="M84 81Q39 74 14 61q19 48 70 20" fill="#147957" opacity=".7"/>
+  <g transform="rotate(12 151 105)">
+    <path d="M145 84v28m12-28v28" fill="none" stroke="#becad6" stroke-width="5"/>
+    <rect x="136" y="57" width="30" height="38" rx="5" fill="#125950" stroke="#8be8c9" stroke-width="2"/>
+    <rect x="143" y="65" width="16" height="13" rx="2" fill="#17282c"/>
+    <circle cx="146" cy="85" r="2.6" fill="#ffb674"/>
+    <path d="M154 85h5" stroke="#a8efd3" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g fill="none" stroke="#9ee8d4" stroke-width="4" stroke-linecap="round" transform="translate(167 49) rotate(31)">
+    <path d="M-12-13a18 18 0 0 1 24 0M-20-21a29 29 0 0 1 40 0M-28-29a41 41 0 0 1 56 0"/>
+    <circle r="3.6" fill="#9ee8d4" stroke="none"/>
+  </g>
+</svg>
